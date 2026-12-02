@@ -12,7 +12,7 @@ import type {
 } from "@earendil-works/pi-ai";
 import { rewriteGemmaStream } from "../src/stream.ts";
 
-const LENSWALK =
+const OPENROUTER_CALL =
 	'<|tool_call>call:mcp__calculator.calculator({expression:<|"|>3 * sqrt(3)<|"|>})<tool_call|>';
 const TOOLS = [
 	"read",
@@ -168,9 +168,9 @@ async function run(
 	};
 }
 
-test("G6 stream: the lenswalk text becomes one calculator call and stop reason toolUse", async () => {
+test("G6 stream: the OpenRouter text call becomes one calculator call and stop reason toolUse", async () => {
 	const { final, types, pushed } = await run(
-		innerEvents([{ kind: "text", chunks: [LENSWALK] }]),
+		innerEvents([{ kind: "text", chunks: [OPENROUTER_CALL] }]),
 	);
 	assert.deepEqual(types, [
 		"start",
@@ -204,7 +204,7 @@ test("G6 stream: thinking before the call is kept", async () => {
 	const { final } = await run(
 		innerEvents([
 			{ kind: "thinking", chunks: ["Step 1: ", "evaluate 3*sqrt(3)."] },
-			{ kind: "text", chunks: ["\n\n", LENSWALK] },
+			{ kind: "text", chunks: ["\n\n", OPENROUTER_CALL] },
 		]),
 	);
 	assert.equal(final.stopReason, "toolUse");
@@ -242,7 +242,7 @@ test("G8 stream: text before two calls is kept, the calls follow in order", asyn
 });
 
 test("G9: a call split across two chunks at every position gives the same single call", async () => {
-	const text = `Let me check.\n${LENSWALK}`;
+	const text = `Let me check.\n${OPENROUTER_CALL}`;
 	for (let cut = 0; cut <= text.length; cut++) {
 		const { final, partialTexts, deltas } = await run(
 			innerEvents([
@@ -267,7 +267,7 @@ test("G9: a call split across two chunks at every position gives the same single
 
 test("G9: a call streamed one character at a time", async () => {
 	const { final, deltas } = await run(
-		innerEvents([{ kind: "text", chunks: [...`Ok. ${LENSWALK}`] }]),
+		innerEvents([{ kind: "text", chunks: [...`Ok. ${OPENROUTER_CALL}`] }]),
 	);
 	assert.equal(final.stopReason, "toolUse");
 	assert.equal(final.content.length, 2);
@@ -311,7 +311,7 @@ test("G10 stream: text that ends in a partial marker is released at the end", as
 });
 
 test("G11 stream: an unclosed call at the output limit stays text, stop reason length", async () => {
-	const cut = LENSWALK.slice(0, 40);
+	const cut = OPENROUTER_CALL.slice(0, 40);
 	const { final } = await run(
 		innerEvents([{ kind: "text", chunks: ["Now:\n", cut] }], "length"),
 	);

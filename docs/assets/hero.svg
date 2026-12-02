@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 260" width="880" height="260" role="img" aria-labelledby="t d">
+  <title id="t">pi-gemma-tools</title>
+  <desc id="d">Raw Gemma 4 tool call markup on the left becomes a structured tool call card on the right.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0e1526"/>
+      <stop offset="1" stop-color="#121c33"/>
+    </linearGradient>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M1 1 L9 5 L1 9" fill="none" stroke="#5cc8ff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="880" height="260" rx="18" fill="url(#bg)"/>
+  <rect x="0.5" y="0.5" width="879" height="259" rx="17.5" fill="none" stroke="#26334f"/>
+
+  <!-- Title and tagline -->
+  <text x="40" y="70" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="40" font-weight="700" fill="#f1f5fb">pi-gemma-tools</text>
+  <text x="42" y="100" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="18" fill="#9fb0cc">Working tool calls for Gemma 4 in Pi</text>
+
+  <!-- Left: raw token stream -->
+  <text x="40" y="140" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="13" letter-spacing="1" fill="#7f8fae">RAW TEXT, TURN ENDS</text>
+  <rect x="40" y="150" width="340" height="76" rx="10" fill="#0a101d" stroke="#3a3326"/>
+  <g font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" style="font-variant-ligatures:none;font-feature-settings:'liga' 0,'calt' 0" letter-spacing="0.02" font-size="14" fill="#f2a65a">
+    <text x="56" y="184">&lt;|tool_call&gt;call:read{path:</text>
+    <text x="56" y="207">&lt;|"|&gt;README.md&lt;|"|&gt;}&lt;tool_call|&gt;</text>
+  </g>
+
+  <!-- Transition -->
+  <line x1="398" y1="188" x2="470" y2="188" stroke="#5cc8ff" stroke-width="2.2" stroke-linecap="round" marker-end="url(#arrow)"/>
+
+  <!-- Right: tool call card -->
+  <text x="490" y="140" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="13" letter-spacing="1" fill="#7f8fae">REAL TOOL CALL, PI RUNS IT</text>
+  <rect x="490" y="150" width="350" height="76" rx="10" fill="#10213a" stroke="#2f6f96"/>
+  <circle cx="512" cy="172" r="5" fill="#5cc8ff"/>
+  <text x="526" y="177" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" style="font-variant-ligatures:none;font-feature-settings:'liga' 0,'calt' 0" letter-spacing="0.02" font-size="15" font-weight="700" fill="#e6f4ff">read</text>
+  <rect x="740" y="160" width="86" height="22" rx="11" fill="#12304d" stroke="#2f6f96"/>
+  <text x="783" y="176" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" style="font-variant-ligatures:none;font-feature-settings:'liga' 0,'calt' 0" letter-spacing="0.02" font-size="13" fill="#8fd6ff">toolUse</text>
+  <line x1="506" y1="192" x2="824" y2="192" stroke="#223a5a"/>
+  <text x="510" y="214" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" style="font-variant-ligatures:none;font-feature-settings:'liga' 0,'calt' 0" letter-spacing="0.02" font-size="14" fill="#9fb0cc">path: <tspan fill="#f2a65a">"README.md"</tspan></text>
+</svg>

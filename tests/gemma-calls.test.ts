@@ -42,7 +42,7 @@ const CALCULATOR_TOOLS = [
 	"mcp__calculator__convert_units",
 ];
 
-test("G6: the lenswalk name resolves to the calculator tool Pi offers", () => {
+test("G6: the OpenRouter call name resolves to the calculator tool Pi offers", () => {
 	assert.equal(
 		resolveToolName("mcp__calculator.calculator", CALCULATOR_TOOLS),
 		"mcp__calculator__calculate",

@@ -3,7 +3,7 @@
  * fake OpenAI-compatible server that stands in for LM Studio and replays recorded
  * Gemma 4 output. No model runs.
  *
- * G15: the lenswalk text call reaches Pi as a real call, the calculator runs, and its
+ * G15: the OpenRouter text call reaches Pi as a real call, the calculator runs, and its
  *      result goes back to the model in the next request.
  * C12: a codemode script without `return` (as Gemma 4 E4B wrote it) gets its result
  *      back to the model.
@@ -28,7 +28,7 @@ import { fileURLToPath } from "node:url";
 const ROOT = fileURLToPath(new URL("..", import.meta.url));
 const PROBE = fileURLToPath(new URL("fixtures/probe.ts", import.meta.url));
 const FAKE_ID = "google/gemma-4-e4b-it-fake";
-const LENSWALK =
+const OPENROUTER_CALL =
 	'<|tool_call>call:mcp__calculator.calculator({expression:<|"|>3 * sqrt(3)<|"|>})<tool_call|>';
 const RUN_TIMEOUT_MS = 60_000;
 
@@ -231,12 +231,12 @@ function toolResultText(request: ChatRequest | undefined): string {
 		: JSON.stringify(tool?.content ?? "");
 }
 
-test("G15: the lenswalk text call runs the calculator and its result goes back", async () => {
+test("G15: the OpenRouter text call runs the calculator and its result goes back", async () => {
 	requests.length = 0;
 	responder = (request) =>
 		request.messages.some((m) => m.role === "tool")
 			? { content: "It is about 5.196." }
-			: { content: LENSWALK };
+			: { content: OPENROUTER_CALL };
 	const { log } = await runPi("Evaluate 3*sqrt(3) with the calculator.", []);
 	assert.deepEqual(log, [
 		{
