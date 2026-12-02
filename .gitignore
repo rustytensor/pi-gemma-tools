@@ -1,0 +1,10 @@
+node_modules/
+*.log
+
+# Agent instruction files are private.
+AGENTS.md
+CLAUDE.md
+CLAUDE.local.md
+.claude/
+.pi/
+.larra.yml

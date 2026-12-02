@@ -1,0 +1,29 @@
+{
+	"name": "pi-gemma-tools",
+	"version": "0.2.0",
+	"private": true,
+	"description": "Working tool calls for Google Gemma 4 in Pi: turns Gemma's native call syntax into real tool calls and keeps codemode results.",
+	"type": "module",
+	"pi": {
+		"extensions": [
+			"./src/extension.ts"
+		]
+	},
+	"scripts": {
+		"test": "node --test tests/*.test.ts",
+		"typecheck": "tsc --noEmit",
+		"lint": "biome check src tests package.json tsconfig.json biome.json"
+	},
+	"dependencies": {
+		"acorn": "8.19.0"
+	},
+	"peerDependencies": {
+		"@earendil-works/pi-coding-agent": "*"
+	},
+	"devDependencies": {
+		"@biomejs/biome": "2.6.8",
+		"@earendil-works/pi-coding-agent": "1.7.0",
+		"@types/node": "^24.0.0",
+		"typescript": "7.0.2"
+	}
+}
