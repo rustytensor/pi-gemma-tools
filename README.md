@@ -117,7 +117,7 @@ pi install ./pi-gemma-tools
 
 ## Licence
 
-Copyright (c) 2026 Servorra LLC.
+Copyright (c) 2026 Marc Mironescu ([@rustytensor](https://github.com/rustytensor)).
 
 Licensed under either of
 

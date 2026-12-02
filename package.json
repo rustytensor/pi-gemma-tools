@@ -1,10 +1,13 @@
 {
 	"name": "pi-gemma-tools",
-	"version": "0.2.1",
+	"version": "0.2.2",
 	"description": "Working tool calls for Google Gemma 4 in Pi: turns Gemma's native call syntax into real tool calls and keeps codemode results.",
 	"type": "module",
 	"license": "MIT OR Apache-2.0",
-	"author": "Servorra LLC",
+	"author": {
+		"name": "Marc Mironescu",
+		"url": "https://github.com/rustytensor"
+	},
 	"repository": {
 		"type": "git",
 		"url": "git+https://github.com/rustytensor/pi-gemma-tools.git"

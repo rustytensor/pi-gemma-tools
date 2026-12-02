@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.2 - 2026-12-02
+
+- Copyright holder is Marc Mironescu (@rustytensor).
+
 ## 0.2.1 - 2026-12-02
 
 - Published under MIT OR Apache-2.0, with the package fields npm and the Pi package
